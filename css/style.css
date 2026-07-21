@@ -8,6 +8,18 @@
   --border: #262b36;
   --radius: 14px;
   --max-width: 880px;
+  --header-bg: rgba(15, 17, 21, 0.9);
+}
+
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-card: #f5f6f9;
+  --text: #1a1c22;
+  --text-muted: #5b6170;
+  --accent: #3b5bdb;
+  --accent-soft: rgba(59, 91, 219, 0.1);
+  --border: #e3e5eb;
+  --header-bg: rgba(255, 255, 255, 0.9);
 }
 
 * { box-sizing: border-box; }
@@ -20,6 +32,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -36,7 +49,7 @@ header.site-header {
   padding: 18px 0;
   position: sticky;
   top: 0;
-  background: rgba(15, 17, 21, 0.9);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   z-index: 10;
 }
@@ -65,12 +78,64 @@ header.site-header {
   border-radius: 6px;
 }
 
+nav {
+  display: flex;
+  align-items: center;
+}
+
 nav a {
   color: var(--text-muted);
   margin-left: 22px;
   font-size: 0.95rem;
 }
 nav a:hover { color: var(--text); text-decoration: none; }
+
+.theme-toggle {
+  margin-left: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.theme-toggle .toggle-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 46px;
+  height: 25px;
+  padding: 0 5px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle .icon {
+  font-size: 11px;
+  line-height: 1;
+  z-index: 1;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.theme-toggle .toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.2s ease;
+  z-index: 2;
+}
+
+html[data-theme="light"] .theme-toggle .toggle-thumb {
+  transform: translateX(21px);
+}
 
 .hero {
   padding: 72px 0 56px;
@@ -257,4 +322,5 @@ article.content li { margin: 8px 0; }
   .hero h1 { font-size: 1.7rem; }
   .hero { padding: 48px 0 40px; }
   nav a { margin-left: 14px; font-size: 0.85rem; }
+  .theme-toggle { margin-left: 14px; }
 }

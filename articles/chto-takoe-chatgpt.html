@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Что такое ChatGPT и как его использовать в работе, если вы не айтишник</title>
 <meta name="description" content="Простое объяснение ChatGPT для тех, кто не работает в IT: что это такое, зачем нужно и с каких запросов начать уже сегодня.">
+<script>(function(){var t=localStorage.getItem('theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}if(t==='light'){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -16,6 +17,13 @@
       <a href="../index.html#articles">Статьи</a>
       <a href="../index.html#about">О блоге</a>
       <a href="../index.html#subscribe">Подписка</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+        <span class="toggle-track">
+          <span class="icon icon-sun">☀</span>
+          <span class="icon icon-moon">🌙</span>
+          <span class="toggle-thumb"></span>
+        </span>
+      </button>
     </nav>
   </div>
 </header>
@@ -76,5 +84,6 @@
   </div>
 </footer>
 
+<script src="../js/theme.js"></script>
 </body>
 </html>
